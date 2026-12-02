@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Traits\AvoidDuplicateConstraintSoftDelete;
 use App\Traits\HasSlug;
 use Dyrynda\Database\Support\CascadeSoftDeletes;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+#[RouteKey('slug')]
 #[Unguarded]
 class Tag extends Model
 {
@@ -44,14 +46,6 @@ class Tag extends Model
     public function slugSourceField(): string
     {
         return 'name';
-    }
-
-    /**
-     * Get the route key for the model.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 
     public function ideas(): BelongsToMany
