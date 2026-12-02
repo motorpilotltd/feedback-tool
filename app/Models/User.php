@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Traits\WithPerPage;
+use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -16,6 +18,8 @@ use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasPermissions;
 use Spatie\Permission\Traits\HasRoles;
 
+#[Hidden('password', 'remember_token', 'two_factor_recovery_codes', 'two_factor_secret', 'two_factor_confirmed_at', 'provider_token')]
+#[Appends('profile_photo_url')]
 #[Fillable(['name', 'email', 'password', 'must_change_password', 'provider_user_id', 'provider_token', 'provider_platform'])]
 class User extends Authenticatable
 {
@@ -30,29 +34,6 @@ class User extends Authenticatable
         WithPerPage {
             HasTeams::teams insteadof HasRoles;
         }
-
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-        'two_factor_recovery_codes',
-        'two_factor_secret',
-        'two_factor_confirmed_at',
-        'provider_token',
-    ];
-
-    /**
-     * The accessors to append to the model's array form.
-     *
-     * @var array
-     */
-    protected $appends = [
-        'profile_photo_url',
-    ];
 
     /**
      * Get the attributes that should be cast.
