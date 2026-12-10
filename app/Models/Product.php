@@ -8,6 +8,7 @@ use App\Traits\HasSlug;
 use App\Traits\WithPerPage;
 use Dyrynda\Database\Support\CascadeSoftDeletes;
 use Exception;
+use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\Permission\Models\Permission;
 
+#[RouteKey('slug')]
 #[Unguarded]
 class Product extends Model implements HasMedia
 {
@@ -151,13 +153,5 @@ class Product extends Model implements HasMedia
     public function slugSourceField(): string
     {
         return 'name';
-    }
-
-    /**
-     * Get the route key for the model.
-     */
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 }
