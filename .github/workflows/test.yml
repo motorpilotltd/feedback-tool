@@ -61,9 +61,16 @@ jobs:
       - name: Generate application key
         run: php artisan key:generate
       # Laravel loads the squashed schema dump via the `mysql` client binary.
+      # GitHub's Ubuntu image already ships it (alongside mysql-server), so only
+      # install when missing: an apt install upgrades the server package too,
+      # and its postinst fails because the service container holds port 3306.
       - name: Ensure MySQL client is available
         if: matrix.database == 'mysql'
-        run: sudo apt-get update && sudo apt-get -yqq install mysql-client
+        run: |
+          if ! command -v mysql >/dev/null; then
+            sudo apt-get update && sudo apt-get -yqq install --no-install-recommends mysql-client
+          fi
+          mysql --version
       # The suite runs against both SQLite (default, fast, in-memory) and MySQL
       # (mirrors production). phpunit.xml forces SQLite; phpunit.mysql.xml forces
       # MySQL against a dedicated testing database.
